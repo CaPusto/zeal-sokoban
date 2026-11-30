@@ -99,7 +99,7 @@ bin/sokoban.ihx   - Intel HEX
 bin/sokoban.map   - linker map
 ```
 
-For the asset conversion pipeline and the developer tools, see
+For details on the asset conversion pipeline and developer tools, see
 [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ## Running
@@ -117,7 +117,7 @@ Run it from the project directory: `SOKOBAN.SAV` is created in the
 current directory.
 
 When launched with `--uprog`, the game replaces the ZOS shell. After
-exiting the game the emulator window may stay black; this is a side
+exiting the game, the emulator window may stay black; this is a side
 effect of this launch method, so just close the emulator window. When
 launched from an SD card, the game returns to the shell.
 
@@ -160,11 +160,6 @@ files in the same directory.
   all 50 levels, continuous movement, player/box animation, push delay,
   restart, pause, progress save/load, camera scrolling, and the level
   complete screen.
-- Fixed "sticky" arrow keys: a short press gives exactly one step,
-  holding moves continuously, and releasing stops the player within the
-  current animation step.
-- Splash verified: mode 6, fade in/out, hold/skip by key, then switching
-  to mode 4.
 - Not tested on real hardware or with a physical SNES gamepad: the code
   uses only the standard ZOS/ZVB/ZGDK APIs, but hardware testing is
   welcome.
@@ -182,7 +177,7 @@ files in the same directory.
 
 ## License
 
-The original source code, build files, and tools are **MIT**, see
+The original source code, build files, and tools are licensed under **MIT**, see
 [LICENSE](LICENSE).
 
 R'n'D graphics, fonts, sounds, and levels are **not covered by MIT**.
