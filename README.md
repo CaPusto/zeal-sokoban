@@ -1,105 +1,106 @@
-# SOKOBAN для Zeal 8-bit Computer
+# SOKOBAN for Zeal 8-bit Computer
 
-Порт классической головоломки **Sokoban** для
-[Zeal 8-bit Computer](https://zeal8bit.com/) с видеоплатой
+A port of the classic **Sokoban** puzzle game to the
+[Zeal 8-bit Computer](https://zeal8bit.com/) with the
 [Zeal Video Board](https://zeal8bit.com/docs/zvb/en/foreword/).
 
-Логика, уровни, графика и звуки взяты из
+The game logic, levels, graphics, and sounds come from
 [Rocks'n'Diamonds](https://git.artsoft.org/rocksndiamonds.git):
-используется набор `levels/Classic_Games/classic_sokoban` и классические
-ресурсы R'n'D. Проект собирается через
-[Zeal Development Environment](https://github.com/zoul0813/zeal-dev-environment),
-тестируется в [Zeal Native Emulator](https://github.com/Zeal8bit/Zeal-NativeEmulator).
+it uses the `levels/Classic_Games/classic_sokoban` set and the classic
+R'n'D assets. The project is built with the
+[Zeal Development Environment](https://github.com/zoul0813/zeal-dev-environment)
+and tested in the
+[Zeal Native Emulator](https://github.com/Zeal8bit/Zeal-NativeEmulator).
 
-## Скриншоты
+## Screenshots
 
-| Заставка |
+| Splash |
 | --- |
 | ![Splash](docs/splash.png) |
 
-| Титульный экран | Выбор уровня |
+| Title screen | Level select |
 | --- | --- |
 | ![Title](docs/title.png) | ![Level select](docs/level_select.png) |
 
-| Игра | Пауза |
+| Game | Pause |
 | --- | --- |
 | ![Game](docs/game.png) | ![Pause](docs/pause.png) |
 
-| Большой уровень (прокрутка) | Экран завершения уровня |
+| Large level (scrolling) | Level complete screen |
 | --- | --- |
 | ![Level 24](docs/level24.png) | ![Complete](docs/complete.png) |
 
-| Уровень 50: коробки на целях |
+| Level 50: boxes on goals |
 | --- |
 | ![Level 50](docs/level50.png) |
 
-## Возможности
+## Features
 
-- **50 классических уровней Sokoban** из R'n'D, без изменений геометрии.
-- Опциональная заставка из R'n'D-ассетов: **640×480, 4 bpp (видеорежим 6)**,
-  плавное появление/затухание, пропуск любой клавишей. После заставки
-  игра переключается в **640×480, 8 bpp (видеорежим 4)**.
-- Видеорежим игры **640×480, 8 bpp, два слоя** (ZVB).
-- Оригинальная графика R'n'D **32×32**: каждый элемент уровня разложен
-  на четыре аппаратных тайла 16×16.
-- Видимая область — **20×14 клеток**. Уровни до 19×16; для уровней
-  выше 14 клеток камера следует за игроком (в стиле R'n'D).
-- Плавное перемещение игрока и толкаемой коробки кадрами R'n'D:
-  4 кадра анимации на направление, 8 кадров на клетку (обычная скорость
-  R'n'D). Игрок и толкаемая коробка рисуются спрайтами, поэтому движение
-  не привязано к сетке тайлов.
-- При удержании направления игрок идёт непрерывно, без остановок на
-  границах клеток. Длинное нажатие поддерживается и на клавиатуре, и на
-  SNES-геймпаде.
-- Перед толчком лампочки выдерживается короткая задержка (2 кадра), как
-  у объектов Sokoban в R'n'D.
-- HUD: номер уровня, собранные коробки, ходы, толчки.
-- **Restart**, пауза и выбор любого из 50 уровней.
-- В меню выбора пройденные уровни отмечены **жёлтым номером** и
-  зелёной точкой (как вчерашняя версия с полным жёлтым шрифтом).
-- Сохранение прогресса в `SOKOBAN.SAV` рядом с бинарником.
-- Звуковые эффекты R'n'D: толчок, установка коробки на цель,
-  прохождение уровня (потоковое воспроизведение через sample-voice ZVB).
-- Поддержка клавиатуры и SNES-геймпада.
-- Все игровые ресурсы встроены в `.bin`. Заставка опциональна и лежит
-  отдельными файлами `splash.ztp`, `splash.zts`, `splash.ztm`; без них
-  игра стартует сразу с титульного экрана. Единственный создаваемый
-  файл — `SOKOBAN.SAV`.
+- **50 classic Sokoban levels** from R'n'D, with unchanged geometry.
+- Optional splash screen made from R'n'D assets: **640x480, 4 bpp
+  (video mode 6)**, fade in/out, skipped by any key. After the splash the
+  game switches to **640x480, 8 bpp (video mode 4)**.
+- Game video mode **640x480, 8 bpp, two layers** (ZVB).
+- Original R'n'D **32x32** graphics: every level element is split into
+  four 16x16 hardware tiles.
+- Visible area: **20x14 cells**. Levels up to 19x16; for levels taller
+  than 14 cells the camera follows the player (R'n'D style).
+- Smooth movement of the player and the pushed box using R'n'D frames:
+  4 animation frames per direction, 8 frames per cell (normal R'n'D
+  speed). The player and the pushed box are rendered as sprites, so
+  movement is not tied to the tile grid.
+- Holding a direction moves the player continuously, without stopping at
+  cell boundaries. Long presses work on both the keyboard and the SNES
+  gamepad.
+- A short delay (2 frames) before pushing a box, matching R'n'D Sokoban
+  objects.
+- HUD: level number, boxes on goals, moves, pushes.
+- **Restart**, pause, and selection of any of the 50 levels.
+- In the level menu, completed levels are marked with a **yellow number**
+  and a green dot.
+- Progress is saved to `SOKOBAN.SAV` next to the binary.
+- R'n'D sound effects: push, box placed on a goal, level complete
+  (streamed through the ZVB sample voice).
+- Keyboard and SNES gamepad support.
+- All game assets are embedded in the `.bin`. The splash screen is
+  optional and stored as separate `splash.ztp`, `splash.zts`, and
+  `splash.ztm` files; without them the game starts directly on the title
+  screen. The only file the game creates is `SOKOBAN.SAV`.
 
-## Требования
+## Requirements
 
-- [ZDE](https://github.com/zoul0813/zeal-dev-environment) с установленными
-  зависимостями `zvb` и `zgdk`:
+- [ZDE](https://github.com/zoul0813/zeal-dev-environment) with the
+  `zvb` and `zgdk` dependencies installed:
 
   ```sh
   zde deps install zgdk
   ```
 
-- Zeal 8-bit Computer с Zeal Video Board (ZVB, прошивка v1.0.0 или
-  новее) либо эмулятор Zeal Native Emulator с образом Zeal 8-bit OS.
-- Для запуска нужен Zeal 8-bit OS; игра использует ZOS API
-  (файлы, клавиатура, выход в шелл).
+- A Zeal 8-bit Computer with the Zeal Video Board (ZVB, firmware v1.0.0
+  or newer), or the Zeal Native Emulator with a Zeal 8-bit OS image.
+- Zeal 8-bit OS is required to run the game; the game uses the ZOS API
+  (files, keyboard, returning to the shell).
 
-## Сборка
+## Building
 
-Из каталога проекта:
+From the project directory:
 
 ```sh
 cd ~/zeal-projects/sokoban
 zde cmake
 ```
 
-Результат:
+Output:
 
 ```text
-bin/sokoban.bin   — исполняемый файл для Zeal 8-bit OS
-bin/sokoban.ihx   — Intel HEX
-bin/sokoban.map   — карта компоновки
+bin/sokoban.bin   - executable for Zeal 8-bit OS
+bin/sokoban.ihx   - Intel HEX
+bin/sokoban.map   - linker map
 ```
 
-## Запуск
+## Running
 
-### Эмулятор
+### Emulator
 
 ```sh
 cd ~/zeal-projects/sokoban
@@ -108,101 +109,102 @@ cd ~/zeal-projects/sokoban
   --uprog bin/sokoban.bin
 ```
 
-Запускайте из каталога проекта: файл `SOKOBAN.SAV` создаётся в текущем
-каталоге.
+Run it from the project directory: `SOKOBAN.SAV` is created in the
+current directory.
 
-При запуске через `--uprog` игра подменяет шелл ZOS. После выхода из игры
-экран эмулятора может остаться чёрным — это особенность такого запуска,
-закройте окно эмулятора. При запуске с SD-карты игра возвращается в шелл.
+When launched with `--uprog`, the game replaces the ZOS shell. After
+exiting the game the emulator window may stay black; this is a side
+effect of this launch method, so just close the emulator window. When
+launched from an SD card, the game returns to the shell.
 
-### Реальная машина
+### Real hardware
 
-Скопируйте `bin/sokoban.bin` на SD/CF-карту (например, через
-`zde image tf add bin/sokoban.bin && zde image tf create`) и запустите
-из шелла ZOS:
+Copy `bin/sokoban.bin` to an SD/CF card (for example with
+`zde image tf add bin/sokoban.bin && zde image tf create`) and run it
+from the ZOS shell:
 
 ```sh
 ./sokoban.bin
 ```
 
-Либо передайте файл по UART командой `load <размер-в-байтах>`;
-размер можно получить командой `wc -c < bin/sokoban.bin`.
+Alternatively, transfer the file over UART with `load <size-in-bytes>`;
+the size can be obtained with `wc -c < bin/sokoban.bin`.
 
-### Заставка
+### Splash screen
 
-Файлы заставки лежат в `assets/` и при сборке копируются в `bin/`
-рядом с `sokoban.bin`:
+The splash files live in `assets/` and are copied to `bin/` next to
+`sokoban.bin` during the build:
 
 ```text
-splash.ztp   — палитра 16 цветов
-splash.zts   — 4bpp-тайлсет 640×480
-splash.ztm   — тайлмап 40×30 (слой 0 + атрибуты слоя 1)
+splash.ztp   - 16-color palette
+splash.zts   - 4bpp tileset 640x480
+splash.ztm   - 40x30 tilemap (layer 0 + layer 1 attributes)
 ```
 
-Игра ищет их рядом с бинарником, в `assets/` и на дисках `H:/`, `T:/`,
-`A:/`. Заставка показывается в **видеорежиме 6 (640×480, 4 bpp)**:
-появление из чёрного, удержание 5 секунд (любая клавиша или кнопка
-геймпада пропускает), затухание в чёрный. Затем игра переключается в
-**видеорежим 4 (640×480, 8 bpp)** и загружает свои тайлы. Если хотя бы
-один файл отсутствует или не читается, заставка пропускается.
+The game looks for them next to the binary, in `assets/`, and on the
+`H:/`, `T:/`, and `A:/` drives. The splash is shown in **video mode 6
+(640x480, 4 bpp)**: fade in from black, 5-second hold (any key or gamepad
+button skips it), fade out to black. Then the game switches to **video
+mode 4 (640x480, 8 bpp)** and loads its tiles. If at least one file is
+missing or unreadable, the splash is skipped.
 
-На SD/CF-карту положите `sokoban.bin` и три файла `splash.*` в один
-каталог.
+To use it from an SD/CF card, put `sokoban.bin` and the three `splash.*`
+files in the same directory.
 
-## Управление
+## Controls
 
-| Действие | Клавиатура | SNES-геймпад |
+| Action | Keyboard | SNES gamepad |
 | --- | --- | --- |
-| Движение | Стрелки или W/A/S/D | D-pad |
-| Подтвердить / старт | Space, Enter, Z, X | A, B, Start |
-| Перезапустить уровень | R | X |
-| Пауза / назад | Esc, Q | Select |
-| Выход из игры (с титульного экрана) | Esc, Q | Select |
+| Move | Arrow keys or W/A/S/D | D-pad |
+| Confirm / start | Space, Enter, Z, X | A, B, Start |
+| Restart level | R | X |
+| Pause / back | Esc, Q | Select |
+| Quit game (title screen) | Esc, Q | Select |
 
-В меню выбора уровня: стрелки — перемещение по сетке 10×5,
-Space/Enter — играть, Esc — назад.
+In the level select menu: arrow keys move across the 10x5 grid,
+Space/Enter plays, Esc goes back.
 
-Удерживайте направление, чтобы идти непрерывно. На геймпаде длительное
-нажатие D-pad также поддерживается.
+Hold a direction to walk continuously. Long D-pad presses are also
+supported on the gamepad.
 
-## Прогресс
+## Progress
 
-Пройденные уровни сохраняются в `SOKOBAN.SAV` (54 байта: заголовок
-`SKB1` + 50 флагов). Файл ищется в текущем каталоге, затем в
-`H:/SOKOBAN.SAV` и `A:/SOKOBAN.SAV`. Если файла нет или он повреждён,
-прогресс считается пустым.
+Completed levels are saved to `SOKOBAN.SAV` (54 bytes: the `SKB1`
+header + 50 flags). The file is searched for in the current directory,
+then in `H:/SOKOBAN.SAV` and `A:/SOKOBAN.SAV`. If the file is missing or
+corrupted, progress is treated as empty.
 
-## Уровни и графика R'n'D
+## R'n'D levels and graphics
 
-Исходные данные:
+Source data:
 
-- уровни: `levels/Classic_Games/classic_sokoban/*.level` из R'n'D;
-- графика: `graphics/gfx_classic/RocksElements.png` (стена, цель,
-  коробка, коробка на цели), `RocksHeroes.png` (игрок),
-  `RocksFontSmall.png` (HUD), `RocksFontBig.png` (заголовок и сообщения);
-- звуки: `sounds/snd_classic/pusch.wav`, `deng.wav`, `buing.wav`.
+- levels: `levels/Classic_Games/classic_sokoban/*.level` from R'n'D;
+- graphics: `graphics/gfx_classic/RocksElements.png` (wall, goal, box,
+  box on goal), `RocksHeroes.png` (player), `RocksFontSmall.png` (HUD),
+  `RocksFontBig.png` (title and messages);
+- sounds: `sounds/snd_classic/pusch.wav`, `deng.wav`, `buing.wav`.
 
-Конвейер подготовки:
+Preparation pipeline:
 
-1. `tools/convert_levels.py` читает бинарные уровни R'n'D, убирает
-   невидимую границу, проверяет количество игроков/коробок/целей и
-   упаковывает клетки по 4 бита. Результат — `src/levels_data.c`.
-   Человекочитаемые копии лежат в `levels/*.xsb`.
-2. `tools/prepare_assets.py` вырезает 32×32 спрайты, разбивает их на
-   четыре тайла 16×16, переводит палитру `RocksHeroes.png` в общую
-   палитру `RocksElements.png`, сжимает тайлы LZ и извлекает маски
-   шрифтов 14×14 и 32×32. Кадры игрока (4 направления × 4 кадра плюс
-   полосы толкания влево/вправо) пакуются отдельными LZ-потоками и
-   загружаются в VRAM один раз при старте. Во время игры тайлы игрока
-   не перезагружаются, поэтому движение остаётся плавным.
-3. `tools/prepare_sounds.py` пересчитывает WAV в unsigned 8-bit
-   7350 Гц, обрезает тишину, применяет fade и формирует таблицы
-   сэмплов.
+1. `tools/convert_levels.py` reads the binary R'n'D levels, removes the
+   invisible border, validates the number of players/boxes/goals, and
+   packs cells at 4 bits each. The result is `src/levels_data.c`.
+   Human-readable copies are in `levels/*.xsb`.
+2. `tools/prepare_assets.py` extracts the 32x32 sprites, splits them into
+   four 16x16 tiles, converts the `RocksHeroes.png` palette to the shared
+   `RocksElements.png` palette, compresses the tiles with LZ, and extracts
+   the 14x14 and 32x32 font masks. The player frames (4 directions x 4
+   frames plus the left/right push strips) are packed into separate LZ
+   streams and loaded into VRAM once at startup. During gameplay the
+   player tiles are not reloaded, so movement stays smooth.
+3. `tools/prepare_sounds.py` resamples the WAV files to unsigned 8-bit
+   7350 Hz, trims silence, applies a fade, and generates the sample
+   tables.
 
-Все ресурсы встроены в бинарник; для работы игры не нужен R'n'D
-или его файлы.
+All assets are embedded in the binary; the game does not need R'n'D or
+its files at runtime.
 
-Перегенерация (нужен checkout R'n'D и Python 3 с Pillow):
+Regeneration (requires an R'n'D checkout and Python 3 with Pillow):
 
 ```sh
 python3 tools/convert_levels.py --rnd /path/to/rocksndiamonds
@@ -211,77 +213,78 @@ python3 tools/prepare_sounds.py --rnd /path/to/rocksndiamonds
 zde cmake
 ```
 
-## Проверка
+## Verification
 
 ```sh
 python3 tools/verify_levels.py
 ```
 
-Скрипт сверяет упакованную таблицу с `levels/*.xsb` и проверяет
-размеры (максимум 19×16).
+The script compares the packed table with `levels/*.xsb` and checks the
+dimensions (maximum 19x16).
 
-Для отладочных тестов можно пересобрать таблицу из XSB-файлов:
+For debugging, the table can be rebuilt from the XSB files:
 
 ```sh
 python3 tools/pack_xsb.py
 ```
 
-`tools/solve_level.py` — вспомогательный push-based солвер для
-проверки отдельных уровней (не входит в игру и может быть медленным
-на сложных уровнях).
+`tools/solve_level.py` is an auxiliary push-based solver for checking
+individual levels (not part of the game and potentially slow on complex
+levels).
 
-## Структура проекта
+## Project structure
 
 ```text
-CMakeLists.txt          сборка ZDE/CMake
-src/main.c              состояния игры, ввод, прогресс
-src/splash.c/.h         заставка 4bpp + fade in/out
-src/game.c/.h           загрузка уровня, ходы, камера
-src/render.c/.h         палитра, тайлы, HUD, экраны
-src/input.c/.h          клавиатура ZOS + SNES-геймпад
-src/sfx.c/.h            потоковые сэмплы ZVB
+CMakeLists.txt          ZDE/CMake build
+src/main.c              game states, input, progress
+src/splash.c/.h         4bpp splash + fade in/out
+src/game.c/.h           level loading, moves, camera
+src/render.c/.h         palette, tiles, HUD, screens
+src/input.c/.h          ZOS keyboard + SNES gamepad
+src/sfx.c/.h            ZVB streamed samples
 src/progress.c/.h       SOKOBAN.SAV
-src/levels_data.c/.h    упакованные 50 уровней (генерируется)
-src/assets_generated.c/.h  палитра, LZ-тайлы, шрифты (генерируется)
-src/sounds_generated.c/.h  сэмплы (генерируется)
-tools/                  конвертеры и проверки
-levels/*.xsb            уровни в текстовом виде
-assets/splash.*         заставка (ztp/zts/ztm)
-docs/                   скриншоты
+src/levels_data.c/.h    packed 50 levels (generated)
+src/assets_generated.c/.h  palette, LZ tiles, fonts (generated)
+src/sounds_generated.c/.h  samples (generated)
+tools/                  converters and checks
+levels/*.xsb            levels in text form
+assets/splash.*         splash screen (ztp/zts/ztm)
+docs/                   screenshots
 ```
 
-## Статус
+## Status
 
-- Проверено в **Zeal Native Emulator 1.0.1** с образом Zeal 8-bit OS:
-  загрузка всех 50 уровней, непрерывное движение при удержании
-  направления, плавная анимация игрока и толкаемой коробки, задержка
-  перед толчком, restart, пауза, сохранение/загрузка прогресса,
-  прокрутка камеры, экран завершения.
-- Исправлено «залипание» стрелок: короткое нажатие даёт ровно один шаг,
-  удержание — непрерывное движение по typematic-повторам, а отпускание
-  останавливает игрока в пределах завершения текущего шага. Если
-  break-код потерян, сторожевой таймер гасит движение через 12 кадров.
-- Проверена заставка: режим 6, fade in/out, удержание/пропуск клавишей,
-  затем переключение в режим 4 и корректный запуск игры.
-- На реальной машине и с физическим SNES-геймпадом автор не тестировал:
-  код использует только штатные API ZOS/ZVB/ZGDK, но проверка на железе
-  приветствуется.
+- Tested in **Zeal Native Emulator 1.0.1** with a Zeal 8-bit OS image:
+  loading all 50 levels, continuous movement while holding a direction,
+  smooth player and pushed-box animation, the pre-push delay, restart,
+  pause, progress save/load, camera scrolling, and the level complete
+  screen.
+- Fixed "sticky" arrow keys: a short press gives exactly one step, holding
+  moves continuously via typematic repeats, and releasing stops the player
+  within the current animation step. If the break code is lost, a watchdog
+  stops movement after 12 frames.
+- Splash screen verified: mode 6, fade in/out, hold/skip by key, then
+  switching to mode 4 and correct game startup.
+- Not tested on real hardware or with a physical SNES gamepad: the code
+  uses only the standard ZOS/ZVB/ZGDK APIs, but hardware testing is
+  welcome.
 
-## Благодарности
+## Acknowledgements
 
-- **Holger Schemel** — автору проекта
-  [Rocks'n'Diamonds](https://www.artsoft.org/rocksndiamonds/) — за
-  любезное разрешение использовать в этом порте графику, шрифты, звуки
-  и классические уровни Sokoban из R'n'D. Спасибо за саму игру и за
-  бережно сохранённые классические ассеты!
-- Сообществу **Zeal 8-bit Computer** — за ZDE, ZVB SDK, ZGDK и
-  Zeal Native Emulator, без которых этот порт было бы гораздо сложнее
-  собрать и проверить.
+- **Holger Schemel**, author of
+  [Rocks'n'Diamonds](https://www.artsoft.org/rocksndiamonds/), for kindly
+  allowing the use of R'n'D graphics, fonts, sounds, and classic Sokoban
+  levels in this port. Thank you for the game itself and for preserving
+  the classic assets so carefully!
+- The **Zeal 8-bit Computer** community, for ZDE, the ZVB SDK, ZGDK, and
+  the Zeal Native Emulator, without which this port would have been much
+  harder to build and test.
 
-## Лицензия
+## License
 
-Исходный код, сборка и инструменты — **MIT**, см. [LICENSE](LICENSE).
+The original source code, build files, and tools are **MIT**, see
+[LICENSE](LICENSE).
 
-Графика, шрифты, звуки и уровни R'n'D **не покрываются MIT**.
-Они взяты из Rocks'n'Diamonds и используются с разрешения автора
-проекта; подробности — в [NOTICE](NOTICE).
+R'n'D graphics, fonts, sounds, and levels are **not covered by MIT**.
+They come from Rocks'n'Diamonds and are used with the author's
+permission; see [NOTICE](NOTICE) for details.
