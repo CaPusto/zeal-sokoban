@@ -56,11 +56,8 @@ gamepad support, and progress saving. Built with
 | Pause / back | Esc, Q | Select |
 | Quit game (title screen) | Esc, Q | Select |
 
-In the level select menu: arrow keys move across the 10x5 grid,
+In the level select menu: arrow keys move across the levels grid,
 Space/Enter plays, Esc goes back.
-
-Hold a direction to walk continuously. Long D-pad presses are also
-supported on the gamepad.
 
 ## Requirements
 
