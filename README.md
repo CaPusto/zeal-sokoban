@@ -38,16 +38,10 @@ gamepad support, and progress saving. Built with
 - **50 classic Sokoban levels** from R'n'D, unchanged geometry.
 - **640x480, 8 bpp, two layers** (ZVB) with original **32x32** R'n'D
   graphics.
-- Smooth R'n'D player and box animation (4 frames per direction, 8 frames
-  per cell).
-- Continuous walking while a direction is held; a 2-frame push delay
-  before each push.
-- Optional **4 bpp splash** (video mode 6) with fade in/out, then
-  switching to the game's video mode 4.
 - HUD, restart, pause, and level select; completed levels are marked in
   yellow.
 - Progress saved to `SOKOBAN.SAV`.
-- R'n'D sound effects: push, box on goal, level complete.
+- Sound effects: push, box on goal, level complete.
 - Keyboard and SNES gamepad support.
 - All game assets are embedded in the `.bin`; the splash files are
   optional.
