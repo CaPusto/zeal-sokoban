@@ -137,10 +137,7 @@ splash.ztm   - 40x30 tilemap (layer 0 + layer 1 attributes)
 ```
 
 The game looks for them next to the binary, in `assets/`, and on the
-`H:/`, `T:/`, and `A:/` drives. The splash is shown in video mode 6
-(640x480, 4 bpp): fade in, 5-second hold (any key or gamepad button
-skips it), fade out. Then the game switches to video mode 4 (640x480,
-8 bpp). If any file is missing, the splash is skipped.
+`H:/`, `T:/`, and `A:/` drives. If any file is missing, the splash is skipped.
 
 To use it from an SD/CF card, put `sokoban.bin` and the three `splash.*`
 files in the same directory.
