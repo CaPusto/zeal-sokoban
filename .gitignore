@@ -1,0 +1,10 @@
+build/
+bin/
+SOKOBAN.SAV
+*.o
+*.rel
+*.lst
+*.sym
+*.tmp
+__pycache__/
+*.pyc

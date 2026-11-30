@@ -1,0 +1,46 @@
+# Third-party assets
+
+This project contains graphics, fonts, sound effects and level data from
+**Rocks'n'Diamonds**.
+
+## Rocks'n'Diamonds
+
+- Project: Rocks'n'Diamonds
+- Source: https://git.artsoft.org/rocksndiamonds.git
+- Snapshot used: version 4.4.2.4 (commit b42509b0)
+- Copyright (C) 1995-2026 Artsoft Entertainment
+- Author: Holger Schemel and contributors
+- License: GNU General Public License v2 (the R'n'D program and its
+  artwork/sound resources)
+
+The assets used by this port were taken from the R'n'D source tree with
+permission from the R'n'D author for this project.
+
+### Used files
+
+Levels (converted to `src/levels_data.c` and `levels/*.xsb`):
+
+- `levels/Classic_Games/classic_sokoban/*.level` (50 levels)
+
+Graphics (converted to `src/assets_generated.c`):
+
+- `graphics/gfx_classic/RocksElements.png`
+  - steel wall, Sokoban field (goal), Sokoban object (box),
+    Sokoban field full (box on goal)
+- `graphics/gfx_classic/RocksHeroes.png`
+  - player standing on a normal field, player standing on a Sokoban field
+- `graphics/gfx_classic/RocksFontSmall.png`
+  - 14x14 HUD font glyphs
+- `graphics/gfx_classic/RocksFontBig.png`
+  - 32x32 title/message font glyphs
+
+Sounds (converted to `src/sounds_generated.c`):
+
+- `sounds/snd_classic/pusch.wav` (pushing)
+- `sounds/snd_classic/deng.wav` (box placed on a goal)
+- `sounds/snd_classic/buing.wav` (level solved)
+
+The MIT license in `LICENSE` applies to the original source code of this
+port only.  It does not relicense the R'n'D assets above.  If you reuse
+those assets separately, follow the R'n'D licensing terms and/or contact
+the R'n'D author.
